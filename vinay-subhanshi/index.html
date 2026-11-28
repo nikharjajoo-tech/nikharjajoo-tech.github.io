@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vinay & Subhanshi</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Wedding invitation · 29–30 November 2026 · Radhika Hotel, Katni">
+<meta property="og:title" content="Vinay & Subhanshi · Wedding Invitation">
+<meta property="og:description" content="29–30 November 2026 · Radhika Hotel, Katni. Tap to open your invitation.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#faf7f1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Tiro+Devanagari+Hindi&family=Mukta:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, formal, quiet. Few hues, fine lines, lots of air.
+   IDEA: a letterpress wedding card sealed in an envelope with a wine wax seal.
+   PICTURE: the envelope that opens; then a fine gold line drawing of a mandap arch with a hanging toran framing the names.
+   COLOUR and TYPE: warm paper white, ink, wine seal, thin gold. Cormorant Garamond for English, Tiro Devanagari Hindi for Hindi, Mukta for small text.
+   LAYOUT: one centred column; hero arch fills the first screen, then countdown, programme as a list with hanging times, venue, closing. */
+:root{color-scheme:light dark;
+--bg:light-dark(#faf7f1,#141210);--ink:light-dark(#1f1c18,#eee8dd);--mute:light-dark(#6d665b,#a79e90);
+--gold:light-dark(#9c7637,#d2b277);--line:light-dark(#e4dccd,#2f2a24);--wine:light-dark(#7b1e2e,#e0938b);--card:light-dark(#fffdf8,#1c1916)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Mukta","Tiro Devanagari Hindi",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden;height:100svh}
+.hi{font-family:"Tiro Devanagari Hindi",serif}
+.en{font-family:"Cormorant Garamond",Georgia,serif}
+.band{padding:clamp(40px,7vw,80px) max(6vw,18px)}
+.wrap{max-width:620px;margin:0 auto}
+h2{font:500 clamp(32px,8vw,42px)/1.1 "Cormorant Garamond",serif;margin:0;text-align:center;text-wrap:balance}
+.sub{font:italic 400 19px/1.3 "Cormorant Garamond",serif;color:var(--mute);text-align:center;margin:6px 0 0}
+.rule{display:flex;align-items:center;gap:12px;justify-content:center;margin:22px auto 30px;color:var(--gold)}
+.rule::before,.rule::after{content:"";height:1px;width:64px;background:currentColor;opacity:.6}
+.rule i{width:7px;height:7px;transform:rotate(45deg);border:1px solid currentColor}
+
+/* Envelope overlay */
+#gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;gap:26px;transition:opacity .9s ease}
+#gate.gone{opacity:0;pointer-events:none}
+.g-top{text-align:center;transition:opacity .5s}
+.g-top .nm{font:500 clamp(34px,10vw,44px)/1.1 "Cormorant Garamond",serif;color:var(--wine)}
+.g-top .en{font-size:19px;font-style:italic;color:var(--mute);margin-top:2px}
+.env{position:relative;width:min(86vw,400px);aspect-ratio:10/7;perspective:1400px;margin-top:9vh}
+.e-back{position:absolute;inset:0;background:#e7dece;border-radius:6px;box-shadow:0 34px 60px -24px rgba(40,24,10,.5)}
+.e-card{position:absolute;left:5%;right:5%;top:5%;height:90%;background:#fffdf8;border-radius:4px;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#1f1c18;box-shadow:0 1px 6px rgba(0,0,0,.08);transition:transform 1.1s cubic-bezier(.2,.75,.2,1) 1s}
+.e-card::before{content:"";position:absolute;inset:8px;border:1px solid #c9ad7c;border-radius:2px}
+.e-card .k2{color:#9c7637;font:italic 500 19px "Cormorant Garamond",serif}
+.e-card .en{font-size:clamp(34px,10vw,46px);font-style:italic;line-height:1.1}
+.e-card small{font:500 13px "Mukta",sans-serif;letter-spacing:.06em;color:#6d665b;margin-top:4px}
+.e-front{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.flap{position:absolute;left:0;top:0;width:100%;height:58%;z-index:4;transform-origin:50% 0;transition:transform .8s cubic-bezier(.5,0,.3,1) .3s;pointer-events:none}
+.seal{position:absolute;left:50%;top:58%;width:84px;height:84px;margin:-42px 0 0 -42px;z-index:5;border:0;padding:0;cursor:pointer;border-radius:48% 52% 50% 50%/52% 47% 53% 48%;
+background:radial-gradient(circle at 35% 30%,#a8394a,#7b1e2e 55%,#5a1220);box-shadow:0 6px 14px rgba(60,10,20,.45),inset 0 -3px 6px rgba(0,0,0,.25),inset 0 2px 3px rgba(255,190,190,.25);
+display:grid;place-items:center;transition:transform .45s,opacity .45s;animation:breathe 2.6s ease-in-out infinite}
+.seal::before{content:"";position:absolute;inset:11px;border-radius:50%;border:1px solid rgba(255,214,200,.35)}
+.seal span{font:italic 500 27px/1 "Cormorant Garamond",serif;color:#f1d3c4;letter-spacing:.02em}
+.seal:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+@keyframes breathe{50%{transform:scale(1.05)}}
+.g-hint{font-size:15px;color:var(--mute);text-align:center;transition:opacity .4s}
+.g-hint .en{font-style:italic;font-size:18px}
+.env.open .seal{animation:none;transform:scale(1.35);opacity:0;pointer-events:none}
+.env.open .flap{transform:rotateX(180deg)}
+.env.open .flap.under{z-index:1}
+.env.open .e-card{transform:translateY(-58%)}
+#gate.opening .g-top,#gate.opening .g-hint{opacity:0}
+
+/* Hero */
+.hero{min-height:100svh;display:grid;place-items:center;padding:28px 16px 12px}
+.arch{position:relative;width:min(90vw,430px);aspect-ratio:400/580}
+.arch svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.arch-text{position:absolute;left:12%;right:12%;top:49%;bottom:4%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.arch-text .k{color:var(--gold);font:italic 500 clamp(20px,5.6vw,25px) "Cormorant Garamond",serif}
+.names{font:italic 400 clamp(42px,12.5vw,62px)/1 "Cormorant Garamond",serif;margin:8px 0 2px}
+.amp{font:italic 400 clamp(24px,7vw,32px)/1 "Cormorant Garamond",serif;color:var(--gold);margin:4px 0}
+.arch-text .hn{color:var(--wine);font:italic 400 clamp(17px,4.6vw,20px)/1.3 "Cormorant Garamond",serif;margin-top:12px}
+.arch-text .dt{font:500 14px/1.4 "Mukta",sans-serif;color:var(--mute);margin-top:8px}
+
+/* Countdown */
+.invite-line{max-width:520px;margin:0 auto;text-align:center;font-size:19px;line-height:1.7}
+.invite-line .en{display:block;font-style:italic;color:var(--mute);font-size:19px;margin-top:4px}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:440px;margin:30px auto 0}
+.count div{text-align:center;padding:14px 4px 10px;border:1px solid var(--line);border-radius:4px;background:var(--card)}
+.count b{display:block;font:500 clamp(30px,9vw,42px)/1 "Cormorant Garamond",serif;font-variant-numeric:tabular-nums}
+.count span{font-size:13px;color:var(--mute);line-height:1.3;display:block;margin-top:6px}
+.count-cap{text-align:center;color:var(--mute);font-size:15px;margin-top:14px}
+
+/* Programme */
+.day{margin-top:34px}
+.day-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--gold);padding-bottom:8px}
+.day-h .dn{font:500 24px "Cormorant Garamond",serif;color:var(--wine)}
+.day-h .en{font-style:italic;font-size:18px;color:var(--mute)}
+.ev{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.ev:last-child{border-bottom:0}
+.t b{display:block;font:500 24px/1.1 "Cormorant Garamond",serif;white-space:nowrap}
+.t span{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+.ev h3{font:500 24px/1.25 "Cormorant Garamond",serif;margin:0}
+.ev p{margin:3px 0 0;font-size:15px;line-height:1.45;color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 15px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:15px;background:var(--card)}
+.btn:hover{border-color:var(--gold)}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn svg{width:17px;height:17px;flex:none;stroke:var(--gold);fill:none;stroke-width:1.6}
+.btn.big{min-height:52px;padding:0 24px;font-size:16px;background:var(--wine);border-color:var(--wine);color:light-dark(#fff,#1a0f0f)}
+.btn.big svg{stroke:currentColor}
+
+/* Venue */
+.venue{text-align:center}
+.venue .vn{font:500 clamp(34px,9vw,46px)/1.15 "Cormorant Garamond",serif;color:var(--wine);margin:6px 0 4px}
+.venue .va{font-size:17px;color:var(--mute);margin-bottom:24px}
+.venue .ve{font:italic 400 19px "Cormorant Garamond",serif;color:var(--mute);margin-bottom:24px}
+
+/* Closing */
+.close{text-align:center;padding-bottom:110px}
+.close .big{font:500 clamp(26px,7vw,34px)/1.2 "Cormorant Garamond",serif}
+.close .en{font-style:italic;font-size:20px;color:var(--mute);margin-top:6px}
+.close .from{margin-top:22px;font-size:16px;color:var(--mute)}
+.close .from b{display:block;font:500 26px "Cormorant Garamond",serif;color:var(--ink);margin-top:2px}
+
+/* Music */
+#music{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--wine);display:none;place-items:center;cursor:pointer;box-shadow:0 8px 20px -8px rgba(0,0,0,.3)}
+#music.show{display:grid}
+#music svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7}
+#music:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#music .off{display:none}#music.muted .on{display:none}#music.muted .off{display:block}
+
+@media(max-width:420px){.ev{grid-template-columns:minmax(0,1fr);gap:6px}.t{display:flex;align-items:baseline;gap:10px}.t span{margin:0}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="locked">
+
+<div id="gate" role="dialog" aria-label="Wedding invitation envelope">
+  <div class="g-top">
+    <div class="nm">Vinay &amp; Subhanshi</div>
+    <div class="en">are getting married</div>
+  </div>
+  <div class="env" id="env">
+    <div class="e-back"></div>
+    <div class="e-card">
+      <div class="k2">Shubh Vivah</div>
+      <div class="en">V &amp; S</div>
+      <small>30 · 11 · 2026</small>
+    </div>
+    <svg class="e-front" viewBox="0 0 400 280" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0 L200 152 L0 280Z" fill="#efe7d9"/>
+      <path d="M400 0 L200 152 L400 280Z" fill="#ece3d4"/>
+      <path d="M0 280 L200 138 L400 280Z" fill="#f4ede2" stroke="#ddd2bf" stroke-width="1"/>
+    </svg>
+    <svg class="flap" id="flap" viewBox="0 0 400 162" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0 H400 L200 162Z" fill="#f2eadd" stroke="#d9cdb8" stroke-width="1"/>
+    </svg>
+    <button class="seal" id="seal" aria-label="Open the invitation"><span>VS</span></button>
+  </div>
+  <div class="g-hint"><span class="en">Tap the seal to open</span></div>
+</div>
+
+<main>
+  <section class="hero">
+    <div class="arch">
+      <svg viewBox="0 0 400 580" aria-hidden="true">
+        <g fill="none" stroke="var(--gold)" stroke-width="1.3" stroke-linecap="round">
+          <path d="M40 568 V232 C40 142 122 92 200 42 C278 92 360 142 360 232 V568"/>
+          <path d="M56 568 V236 C56 154 132 110 200 64 C268 110 344 154 344 236 V568" stroke-width=".8"/>
+          <path d="M24 568 H376 M32 576 H368" stroke-width="1"/>
+          <path d="M28 568 V250 M372 568 V250" stroke-width=".6" opacity=".6"/>
+          <circle cx="200" cy="24" r="7"/>
+          <path d="M193 33 Q200 40 207 33 M188 16 Q194 22 200 17 Q206 22 212 16"/>
+          <path d="M200 42 V31"/>
+        </g>
+        <g id="toran"></g>
+      </svg>
+      <div class="arch-text">
+        <div class="k">Shubh Vivah</div>
+        <div class="names">Vinay</div>
+        <div class="amp">&amp;</div>
+        <div class="names">Subhanshi</div>
+        <div class="hn">invite you to celebrate their wedding</div>
+        <div class="dt">29 – 30 November 2026 · Katni</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:12px">
+    <div class="wrap">
+      <p class="invite-line">With great joy, our families request the pleasure of your company<span class="en">and your blessings as Vinay and Subhanshi begin their life together.</span></p>
+      <div class="count" id="count" aria-live="polite">
+        <div><b id="cd">0</b><span>Days</span></div>
+        <div><b id="ch">0</b><span>Hours</span></div>
+        <div><b id="cm">0</b><span>Minutes</span></div>
+        <div><b id="cs">0</b><span>Seconds</span></div>
+      </div>
+      <p class="count-cap" id="cap">until the wedding ceremony</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>The Celebrations</h2>
+      <p class="sub">Two days of rituals, music and blessings</p>
+      <div id="prog"></div>
+    </div>
+  </section>
+
+  <section class="band venue">
+    <div class="wrap">
+      <h2>Venue</h2>
+      <p class="sub">All functions will be held at</p>
+      <div class="rule"><i></i></div>
+      <div class="vn">Radhika Hotel</div>
+      <div class="va">Bus Stand, Katni, Madhya Pradesh</div>
+      <a class="btn big" id="mapBig" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Open in Google Maps</a>
+    </div>
+  </section>
+
+  <section class="band close">
+    <div class="wrap">
+      <div class="rule"><i></i></div>
+      <div class="big">We look forward to celebrating with you</div>
+      <div class="en">Your presence and blessings mean the world to us</div>
+      <div class="from">With love and warm regards<b>Family and Friends</b></div>
+    </div>
+  </section>
+</main>
+
+<button id="music" class="muted" aria-label="Play or pause music">
+  <svg class="on" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+  <svg class="off" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg>
+</button>
+
+<script>
+{
+const VENUE='Radhika Hotel, Bus Stand, Katni, Madhya Pradesh';
+const MAP='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Radhika Hotel Bus Stand Katni Madhya Pradesh');
+document.getElementById('mapBig').href=MAP;
+
+const DAYS=[
+  {dn:'Sunday',en:'29 November 2026'},
+  {dn:'Monday',en:'30 November 2026'}
+];
+const EV=[
+  {d:0,tb:'Daytime',ts:'',en:'Mandap Ceremony',sub:'Mandapachhadan and Shri Vishwaksen ji Puja',cal:'20261129/20261130'},
+  {d:0,tb:'Daytime',ts:'',en:'Mehendi & Haldi',sub:'Along with Matrika Pujan',cal:'20261129/20261130'},
+  {d:0,tb:'5:00 PM',ts:'onwards',en:'Sangeet Evening',sub:'An evening of music and dance',cal:'20261129T170000/20261129T210000'},
+  {d:1,tb:'9:00 AM',ts:'onwards',en:'Tilak Ceremony',sub:'Shubh Tilakotsav',cal:'20261130T090000/20261130T120000'},
+  {d:1,tb:'5:00 PM',ts:'onwards',en:'Baraat & Wedding Ceremony',sub:'Baraat and Panigrahan',cal:'20261130T170000/20261130T190000'},
+  {d:1,tb:'7:00 PM',ts:'till late',en:'Reception & Dinner',sub:'Aashirwad Samaroh and Preetibhoj',cal:'20261130T190000/20261130T230000'}
+];
+const gcal=e=>'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e.en+' · Vinay & Subhanshi')+'&dates='+e.cal+'&ctz=Asia/Kolkata&location='+encodeURIComponent(VENUE)+'&details='+encodeURIComponent(e.sub+'\nWedding of Vinay & Subhanshi');
+const icoCal='<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+const icoMap='<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+document.getElementById('prog').innerHTML=DAYS.map((day,i)=>
+  '<div class="day"><div class="day-h"><span class="dn">'+day.dn+'</span><span class="en">'+day.en+'</span></div>'+
+  EV.filter(e=>e.d===i).map(e=>
+    '<div class="ev"><div class="t"><b>'+e.tb+'</b><span>'+e.ts+'</span></div><div><h3>'+e.en.replace('&','&amp;')+'</h3><p>'+e.sub+'</p>'+
+    '<div class="acts"><a class="btn" target="_blank" rel="noopener" href="'+gcal(e)+'">'+icoCal+'Add to Calendar</a><a class="btn" target="_blank" rel="noopener" href="'+MAP+'">'+icoMap+'Maps</a></div></div></div>'
+  ).join('')+'</div>'
+).join('');
+
+/* toran beads */
+const tor=document.getElementById('toran');let s='';
+const P0=[60,214],P1=[200,282],P2=[340,214],N=24;
+for(let i=0;i<=N;i++){const t=i/N,u=1-t;const x=u*u*P0[0]+2*u*t*P1[0]+t*t*P2[0],y=u*u*P0[1]+2*u*t*P1[1]+t*t*P2[1];
+  s+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="4.3" fill="none" stroke="var(--gold)" stroke-width="1.1"/>';
+  if(i%4===2){s+='<path d="M'+x.toFixed(1)+' '+(y+4.5).toFixed(1)+' v10 m0 0 q-5 6 0 14 q5 -8 0 -14" fill="none" stroke="var(--gold)" stroke-width="1" stroke-linecap="round"/>';}}
+tor.innerHTML=s;
+
+/* countdown */
+const target=new Date('2026-11-30T17:00:00+05:30').getTime();
+const el=id=>document.getElementById(id);
+const tick=()=>{let d=target-Date.now();
+  if(d<=0){el('count').style.display='none';el('cap').textContent='The celebrations have begun. Thank you for your blessings.';return false}
+  const D=Math.floor(d/864e5);d%=864e5;const H=Math.floor(d/36e5);d%=36e5;const M=Math.floor(d/6e4);const S=Math.floor(d%6e4/1e3);
+  el('cd').textContent=D;el('ch').textContent=String(H).padStart(2,'0');el('cm').textContent=String(M).padStart(2,'0');el('cs').textContent=String(S).padStart(2,'0');return true};
+if(tick()){const iv=setInterval(()=>{if(!tick())clearInterval(iv)},1000)}
+
+/* music: soft tanpura drone with a Raag Bhupali melody, made in the browser */
+let ac=null,bus=null,master=null,timer=null,playing=false,tNext=0,mNext=0,mIdx=0;
+const SA=277.18,TSA=138.59,BEAT=.74;
+const PH=[[0,2],[2,1],[4,1],[7,2],[4,1],[2,1],[0,3],[null,1],[4,1],[7,1],[9,2],[12,2],[9,1],[7,1],[4,2],[2,1],[0,3],[null,1],[7,1],[9,1],[12,1],[14,1],[12,2],[9,1],[7,1],[9,1],[7,1],[4,1],[2,1],[4,2],[2,1],[0,4],[null,2]];
+const initAudio=()=>{const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;ac=new C();
+  master=ac.createGain();master.gain.value=0;master.connect(ac.destination);
+  bus=ac.createGain();bus.connect(master);
+  const rev=ac.createConvolver(),len=Math.floor(ac.sampleRate*3.2),buf=ac.createBuffer(2,len,ac.sampleRate);
+  for(let c=0;c<2;c++){const dd=buf.getChannelData(c);for(let i=0;i<len;i++)dd[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
+  rev.buffer=buf;const wet=ac.createGain();wet.gain.value=.6;bus.connect(rev);rev.connect(wet);wet.connect(master);return true};
+const tone=(f,t,dur,type,vol,att,cut)=>{const o=ac.createOscillator(),g=ac.createGain(),fl=ac.createBiquadFilter();
+  o.type=type;o.frequency.value=f;fl.type='lowpass';fl.frequency.value=cut;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(fl);fl.connect(g);g.connect(bus);o.start(t);o.stop(t+dur+.05)};
+const TP=[TSA*.75,TSA*2,TSA*2,TSA];let tpI=0;
+const sched=()=>{const now=ac.currentTime,ahead=now+.6;
+  if(tNext<now)tNext=now+.05;if(mNext<now)mNext=now+.05;
+  while(tNext<ahead){const f=TP[tpI++%4];tone(f,tNext,3.8,'sawtooth',.035,.02,900);tone(f*1.004,tNext,3.8,'sawtooth',.02,.03,1400);tNext+=1.15}
+  while(mNext<ahead){const [n,d]=PH[mIdx++%PH.length];if(n!==null){const f=SA*Math.pow(2,n/12);tone(f,mNext,d*BEAT+1.3,'sine',.12,.07,3000);tone(f*2,mNext,d*BEAT+.6,'sine',.022,.05,4000)}mNext+=d*BEAT}};
+const mBtn=el('music');
+const play=()=>{try{if(!ac&&!initAudio())return;ac.resume();
+  if(!timer){tNext=ac.currentTime+.1;mNext=ac.currentTime+2.4;timer=setInterval(sched,120)}
+  master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(master.gain.value,ac.currentTime);master.gain.linearRampToValueAtTime(.7,ac.currentTime+2);
+  playing=true;mBtn.classList.remove('muted')}catch(e){}};
+const pause=()=>{if(!ac)return;playing=false;mBtn.classList.add('muted');
+  master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(master.gain.value,ac.currentTime);master.gain.linearRampToValueAtTime(0,ac.currentTime+.4);
+  setTimeout(()=>{if(!playing){try{ac.suspend()}catch(e){}}},450)};
+mBtn.addEventListener('click',()=>playing?pause():play());
+document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden){try{ac.suspend()}catch(e){}}else if(playing){try{ac.resume()}catch(e){}}});
+
+/* open the envelope */
+const gate=el('gate'),env=el('env'),flap=el('flap');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+el('seal').addEventListener('click',()=>{
+  play();
+  gate.classList.add('opening');env.classList.add('open');
+  setTimeout(()=>flap.classList.add('under'),reduce?0:700);
+  setTimeout(()=>{gate.classList.add('gone');document.body.classList.remove('locked');mBtn.classList.add('show')},reduce?150:2700);
+  setTimeout(()=>gate.remove(),reduce?400:3700);
+},{once:true});
+}
+</script>
+</body>
+</html>
